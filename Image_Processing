@@ -1,0 +1,47 @@
+direct1_astrocytes_day7_masked = imread("/MATLAB Drive/Astrocytes/direct1-
+astrocytes_day7_masked.tif");
+direct1_Astrocytes_day5 = imread("/MATLAB Drive/Astrocytes/direct1-
+Astrocytes_day5.tif");
+direct1_Astrocytes_day3 = imread("/MATLAB
+Drive/Astrocytes/direct1_Astrocytes_day3.tif”);
+imshow(direct1_Astrocytes_day3)imshow(direct1_Astrocytes_day3)
+title("Astrocytes direct day 3”)
+# converting images into grayscale
+grayAstD3=im2gray(direct1_Astrocytes_day3);
+imshow(grayAstD3)
+title("Astrocytes Day 3 in gray scale”)
+adjAstD3=imadjust(grayAstD3)
+imhist(adjAstD3)
+title("Adjusted Histogram")
+imhist(adjAstD3)
+#adding a circle onto an image that covers the region of the doughnut
+adjAstD3Circle = insertShape(adjAstD3,"filledcircle",[150 280 35],LineWidth=5);
+imshow(adjAstD3Circle)
+adjAstD3Circle = insertShape(adjAstD3,"filledcircle",[512 512 35],LineWidth=5);
+imshow(adjAstD3Circle)
+gray_direct1_Ast=im2gray(direct1_Astrocytes)
+adj_gray_direct1_Ast=imadjust(gray_direct1_Ast)
+circle_adj_gray_direct1_Ast = insertShape(adj_gray_direct1_Ast,"filledcircle",[150
+280 35],LineWidth=5)
+circle_adj_gray_direct1_Ast = insertShape(adj_gray_direct1_Ast,"filledcircle",[530
+550 400],LineWidth=5)
+masked_adj_gray_direct1_Ast = insertShape(adj_gray_direct1_Ast,'filledcircle',[530
+550 400],'LineWidth',5 , 'color',[1 1 1])
+N=numel(circle_adj_gray_direct1_Ast)
+props = regionprops("table",BW,"all”)
+sum(props.Area)
+
+bw_adj_gray_direct1_Ast = createBinaryMask(adj_gray_direct1_Ast
+>> AreaPixels= sum(props_bw_adj_gray_circle_Stamping1_U87_1D5.Area)
+% Adjust data to span data range.
+X = imadjust(X);
+% Threshold image with manual threshold
+BW = im2gray(X) > 75;
+% Open mask with square
+width = 4;
+se = strel('square', width);
+BW = imopen(BW, se);
+% Create masked image.
+maskedImage = X;
+maskedImage(~BW) = 0;
+end
